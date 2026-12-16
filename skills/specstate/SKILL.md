@@ -12,7 +12,7 @@ description: List numbered design docs (docs/specs/NNN-slug.md) with their Statu
 ## List
 
 ```sh
-specstate                # table: status, number, title
+specstate                # table: status, PR, number, title
 specstate --json         # for parsing
 specstate -s draft       # only specs whose status starts with "draft" (case-insensitive prefix)
 ```

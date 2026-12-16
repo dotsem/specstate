@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"runtime/debug"
 	"strings"
 
@@ -106,12 +107,26 @@ func execute(o options, cwd string, stdout, stderr io.Writer) int {
 	case o.asJSON:
 		out = render.JSON(stdout, withStatus(specs, o.status))
 	default:
-		out = render.Table(stdout, withStatus(specs, o.status))
+		repoURL := ""
+		if isTerminal(stdout) {
+			repoURL = find.RepoURL(dir)
+		}
+		out = render.Table(stdout, withStatus(specs, o.status), repoURL)
 	}
 	if out != nil {
 		return fail(stderr, out)
 	}
 	return code
+}
+
+// isTerminal keeps escape codes out of pipes and redirected files.
+func isTerminal(w io.Writer) bool {
+	f, ok := w.(*os.File)
+	if !ok {
+		return false
+	}
+	info, err := f.Stat()
+	return err == nil && info.Mode()&os.ModeCharDevice != 0
 }
 
 // fail reports err on stderr. A failed write has nowhere left to be reported.
