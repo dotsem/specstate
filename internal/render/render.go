@@ -13,11 +13,12 @@ import (
 	"github.com/dotsem/specstate/internal/spec"
 )
 
-// Table writes one "status  pr  number  title" line per spec. With a repoURL,
-// each PR number is a terminal hyperlink to its pull request.
+// Table writes one "status  pr  number  title" line per spec, without the pr
+// column when no spec has one. With a repoURL, each PR number is a terminal
+// hyperlink to its pull request.
 func Table(w io.Writer, specs []spec.Spec, repoURL string) error {
 	var buf bytes.Buffer
-	tw := tabwriter.NewWriter(&buf, 0, 0, 2, ' ', 0)
+	tw := tabwriter.NewWriter(&buf, 0, 0, 2, ' ', tabwriter.DiscardEmptyColumns)
 	// a line break or tab in a status would break the one row per spec that linkPRs relies on
 	flat := strings.NewReplacer("\n", " ", "\t", " ")
 	statuses := make([]string, len(specs))
@@ -27,7 +28,7 @@ func Table(w io.Writer, specs []spec.Spec, repoURL string) error {
 			status = "?"
 		}
 		statuses[i] = status
-		if _, err := fmt.Fprintf(tw, "%s\t%s\t%s\t%s\n", status, prCell(s.PR, ""), s.Number, s.Title); err != nil {
+		if _, err := fmt.Fprintf(tw, "%s\t%s\v%s\t%s\n", status, prCell(s.PR, ""), s.Number, s.Title); err != nil {
 			return fmt.Errorf("write table: %w", err)
 		}
 	}
