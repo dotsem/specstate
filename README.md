@@ -19,12 +19,14 @@ Prebuilt archives for Linux, macOS and Windows (amd64, arm64) are built by GoRel
 ## Usage
 
 ```sh
-specstate                  # table: status, number, title
+specstate                  # table: status, PR, number, title
 specstate --json           # JSON array, for scripts and agents
 specstate -s draft         # only specs whose status starts with "draft"
 specstate lint             # structural checks, exit 1 on problems
 specstate --version
 ```
+
+On a terminal, PR numbers are clickable links when the `origin` remote is on GitHub.
 
 Example:
 

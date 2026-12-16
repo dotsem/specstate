@@ -15,19 +15,19 @@ func TestTable(t *testing.T) {
 		require.NoError(t, Table(&buf, []spec.Spec{
 			{Number: "0001", Title: "First", Status: "done (#42)"},
 			{Number: "0002", Title: "Second thing", Status: "draft"},
-		}))
+		}, ""))
 		assert.Equal(t, "done (#42)  0001  First\ndraft       0002  Second thing\n", buf.String())
 	})
 
 	t.Run("missing status shows a question mark", func(t *testing.T) {
 		var buf bytes.Buffer
-		require.NoError(t, Table(&buf, []spec.Spec{{Number: "0001", Title: "First"}}))
+		require.NoError(t, Table(&buf, []spec.Spec{{Number: "0001", Title: "First"}}, ""))
 		assert.Equal(t, "?  0001  First\n", buf.String())
 	})
 
 	t.Run("empty prints nothing", func(t *testing.T) {
 		var buf bytes.Buffer
-		require.NoError(t, Table(&buf, nil))
+		require.NoError(t, Table(&buf, nil, ""))
 		assert.Empty(t, buf.String())
 	})
 }
