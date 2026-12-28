@@ -3,10 +3,25 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
+      time: "04:00"
+    cooldown:
+      default-days: 7
+      exclude: ["dotactions/*"]
+    groups:
+      # first match wins
+      dotactions:
+        patterns: ["dotactions/*"]
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: gomod
     directory: /
     schedule:
       interval: weekly
       day: monday
+      time: "04:00"
+    cooldown:
+      default-days: 7
+    groups:
+      go-minor-patch:
+        update-types: ["minor", "patch"]
