@@ -13,6 +13,6 @@ permissions:
 
 jobs:
   release:
-    uses: dotactions/go/.github/workflows/release.yml@00e086b9234926cd064bcc085a63c369f177c475 # v0.2.2
+    uses: dotactions/go/.github/workflows/release.yml@cd6a39428a3be5957848e162761248e8ec98c0c9 # v0.2.5
     permissions:
       contents: write
