@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   go:
-    uses: dotactions/go/.github/workflows/ci.yml@00e086b9234926cd064bcc085a63c369f177c475 # v0.2.2
+    uses: dotactions/go/.github/workflows/ci.yml@aa2653b9c48f93f9c8982d05f774bc755c6e2476 # v0.2.3
     permissions:
       contents: read
       actions: read
